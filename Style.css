@@ -1,0 +1,252 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #09090d;
+  color: #e8dfca;
+  font-family: Georgia, serif;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.screen.active {
+  display: flex;
+}
+
+#main-menu {
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at center, #482020 0%, transparent 65%),
+    linear-gradient(135deg, #09090d, #201116, #08080c);
+}
+
+#main-menu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      115deg,
+      transparent 0px,
+      transparent 80px,
+      rgba(180, 40, 40, 0.04) 82px
+    );
+  pointer-events: none;
+}
+
+.menu-content {
+  position: relative;
+  z-index: 1;
+  width: min(90%, 600px);
+  padding: 35px 15px;
+}
+
+.eyebrow {
+  color: #b84c43;
+  letter-spacing: 6px;
+  font-size: 12px;
+}
+
+h1 {
+  color: #d5b777;
+  font-size: clamp(45px, 10vw, 86px);
+  letter-spacing: 8px;
+  margin: 15px 0;
+  text-shadow: 0 0 25px #9e2929;
+}
+
+.subtitle {
+  letter-spacing: 5px;
+  color: #aaa09a;
+  font-size: 13px;
+  margin-bottom: 55px;
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 330px;
+  margin: auto;
+}
+
+button {
+  padding: 15px 22px;
+  background: linear-gradient(135deg, #532222, #251318);
+  border: 1px solid #a87943;
+  color: #e8d5a6;
+  font-family: Georgia, serif;
+  letter-spacing: 2px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #823737;
+  border-color: #e1bd77;
+  box-shadow: 0 0 18px #8d333355;
+}
+
+.version {
+  margin-top: 60px;
+  color: #71676a;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.panel {
+  margin: auto;
+  width: min(90%, 440px);
+  padding: 35px;
+  background: #171319;
+  border: 1px solid #9a7045;
+  box-shadow: 0 0 50px #000;
+  text-align: center;
+}
+
+.panel h2 {
+  color: #d5b777;
+  letter-spacing: 3px;
+}
+
+.panel button {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.panel label {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 0;
+}
+
+#settings, #credits, #pause-menu, #game-over {
+  background: radial-gradient(#321a20, #09090d 75%);
+  justify-content: center;
+  align-items: center;
+}
+
+#game-screen {
+  flex-direction: column;
+  background: #0b0b10;
+  padding: 12px;
+  gap: 12px;
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px;
+  background: #19141a;
+  border: 1px solid #735039;
+}
+
+.game-header strong {
+  display: block;
+  color: #d5b777;
+  letter-spacing: 3px;
+}
+
+.game-header span {
+  font-size: 11px;
+  color: #b2a5a0;
+}
+
+.game-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.game-stats b {
+  color: #e6bd76;
+}
+
+.pause-button {
+  padding: 9px 15px;
+}
+
+.battlefield {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background: #101b19;
+  border: 1px solid #735039;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 900px;
+}
+
+.battle-message {
+  position: absolute;
+  top: 12px;
+  z-index: 2;
+  color: #e9c88d;
+  background: #100e12cc;
+  padding: 9px 16px;
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.game-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#cards {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#cards:empty {
+  display: none;
+}
+
+#cards button {
+  min-width: 145px;
+  max-width: 210px;
+  flex: 1;
+}
+
+@media (max-width: 500px) {
+  .game-stats {
+    gap: 8px;
+  }
+
+  .game-header {
+    font-size: 12px;
+  }
+
+  .game-controls button {
+    flex: 1;
+  }
+
+  .panel {
+    padding: 22px;
+  }
+}
